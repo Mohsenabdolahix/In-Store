@@ -249,6 +249,16 @@ body{margin:0;padding:16px 24px;background:#f6f8fa} @media(max-width:620px){body
 @media(max-width:900px){#st-panel .st-shell{min-height:760px}#st-panel .st-sidebar{gap:20px}}
 @media(max-width:620px){#st-panel .st-shell{min-height:650px;border-radius:0;box-shadow:none}#st-panel .st-sidebar{padding:14px;gap:13px}}
 </style>
+
+<style id="st-theme-styles">
+#st-panel[data-theme="light"]{color-scheme:light}
+#st-panel[data-theme="dark"]{color-scheme:dark}
+html[data-theme="dark"] body{background:#0f171d}
+#st-panel .st-theme-toggle{gap:7px;min-height:36px;padding:6px 10px;color:var(--st-sub);border-color:var(--st-line);background:var(--st-bg);font-size:11px}
+#st-panel .st-theme-toggle:hover{color:var(--st-accent-text);border-color:var(--st-accent)}
+#st-panel .st-theme-toggle>span[aria-hidden="true"]{font-size:16px;line-height:1}
+@media(max-width:620px){#st-panel .st-account{gap:7px}#st-panel .st-theme-toggle{padding:6px 8px}#st-panel .st-theme-label{display:none}}
+</style>
 </head>
 <body>
 <div id="st-panel" dir="rtl" lang="fa" aria-label="پنل فروش حضوری اسنپ‌تریپ">
@@ -270,7 +280,7 @@ body{margin:0;padding:16px 24px;background:#f6f8fa} @media(max-width:620px){body
       <div class="st-sidebar-bottom"><div class="st-support"><span class="st-static-icon" aria-hidden="true">◌</span><div>پشتیبانِ فروش شما<small>برای پیگیری، شماره درخواست را آماده کنید.</small></div></div><div class="st-profile"><span class="st-avatar">م ر</span><div>مریم رضایی<small>کارشناس فروش</small></div><i data-lucide="shield-check"></i></div></div>
     </aside>
     <div class="st-body">
-      <header class="st-topbar"><span>پنل همکاران <span class="st-slash">/</span> فروش حضوری اتوبوس</span><div class="st-account"><span>مریم رضایی</span><button type="button" class="st-btn text" id="session-logout">خروج</button></div></header>
+      <header class="st-topbar"><span>پنل همکاران <span class="st-slash">/</span> فروش حضوری اتوبوس</span><div class="st-account"><button type="button" class="st-btn st-theme-toggle" id="st-theme-toggle" aria-pressed="false" aria-label="فعال‌کردن حالت تاریک"><span aria-hidden="true">☾</span><span class="st-theme-label">حالت تاریک</span></button><span>مریم رضایی</span><button type="button" class="st-btn text" id="session-logout">خروج</button></div></header>
       <main id="st-main"></main>
       <footer class="st-footer"><span>اسنپ‌تریپ · پنل همکاران</span><span>مبالغ به تومان هستند.</span></footer>
     </div>
@@ -1834,6 +1844,32 @@ const BusOperations = (() => {
 
   const root = document.getElementById('st-panel');
   if (!root) return;
+  const themeButton = root.querySelector('#st-theme-toggle');
+  const themeStorageKey = 'snapptrip-bus-instore-theme';
+  const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+  function applyTheme(theme, persist = false) {
+    const selected = theme === 'dark' ? 'dark' : 'light';
+    root.dataset.theme = selected;
+    document.documentElement.dataset.theme = selected;
+    if (themeButton) {
+      const dark = selected === 'dark';
+      themeButton.setAttribute('aria-pressed', String(dark));
+      themeButton.setAttribute('aria-label', dark ? 'فعال‌کردن حالت روشن' : 'فعال‌کردن حالت تاریک');
+      themeButton.innerHTML = '<span aria-hidden="true">' + (dark ? '☼' : '☾') + '</span><span class="st-theme-label">' + (dark ? 'حالت روشن' : 'حالت تاریک') + '</span>';
+    }
+    if (persist) {
+      try { localStorage.setItem(themeStorageKey, selected); } catch {}
+    }
+  }
+  let savedTheme = null;
+  try { savedTheme = localStorage.getItem(themeStorageKey); } catch {}
+  applyTheme(savedTheme || (systemTheme.matches ? 'dark' : 'light'));
+  themeButton?.addEventListener('click', () => applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true));
+  systemTheme.addEventListener?.('change', event => {
+    let hasSavedTheme = false;
+    try { hasSavedTheme = Boolean(localStorage.getItem(themeStorageKey)); } catch {}
+    if (!hasSavedTheme) applyTheme(event.matches ? 'dark' : 'light');
+  });
   const main = root.querySelector('#st-main');
   const overlay = root.querySelector('#st-overlay');
   const storageKey = 'snapptrip-bus-instore-v2';
