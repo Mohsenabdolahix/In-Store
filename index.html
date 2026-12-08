@@ -230,25 +230,7 @@ body{margin:0;padding:16px 24px;background:#f6f8fa} @media(max-width:620px){body
 #refund-preview:not(:empty){border:1px solid #b1d5d0;border-inline-start:4px solid #298781;border-radius:10px;padding:12px 16px;margin-block:14px;background:#f4fbfa}
 #refund-form h3{font-size:1rem;margin:0 0 8px}
 </style>
-<style id="snaptrip-backoffice-refinement">
-/* SnapTrip back-office visual pass: reuse the existing teal, RTL, card and table language. */
-#st-panel .st-shell{min-height:min(820px,calc(100vh - 52px));border-radius:12px;box-shadow:0 10px 32px rgba(29,48,61,.06)}
-#st-panel .st-sidebar{padding:24px 15px 16px;gap:24px}
-#st-panel .st-brand{font-size:25px;letter-spacing:-.7px}
-#st-panel .st-workspace{border-radius:9px;padding:12px 9px;background:var(--st-bg)}
-#st-panel .st-nav{min-height:42px;border-radius:8px;transition:background .15s,color .15s}
-#st-panel .st-nav.active{box-shadow:inset -3px 0 0 var(--st-accent)}
-#st-panel .st-topbar{min-height:58px;padding-block:14px}
-#st-panel .st-card{box-shadow:0 1px 2px rgba(29,48,61,.025)}
-#st-panel .st-badge{border-radius:999px;padding:4px 9px;font-weight:600}
-#st-panel .st-badge::before{width:6px;height:6px}
-#st-panel .st-btn{min-height:38px;border-radius:8px}
-#st-panel .st-btn.primary{box-shadow:0 2px 6px rgba(0,125,129,.16)}
-#st-panel .st-field input,#st-panel .st-field select{border-radius:8px}
-#st-panel th{font-weight:500}
-@media(max-width:900px){#st-panel .st-shell{min-height:760px}#st-panel .st-sidebar{gap:20px}}
-@media(max-width:620px){#st-panel .st-shell{min-height:650px;border-radius:0;box-shadow:none}#st-panel .st-sidebar{padding:14px;gap:13px}}
-</style>
+
 
 <style id="st-theme-styles">
 #st-panel[data-theme="light"]{color-scheme:light}
@@ -259,10 +241,36 @@ html[data-theme="dark"] body{background:#0f171d}
 #st-panel .st-theme-toggle>span[aria-hidden="true"]{font-size:16px;line-height:1}
 @media(max-width:620px){#st-panel .st-account{gap:7px}#st-panel .st-theme-toggle{padding:6px 8px}#st-panel .st-theme-label{display:none}}
 </style>
+
+<style id="instore-focused-ui">
+#st-panel .st-badge.pending{background:var(--st-hover);color:var(--st-text)}
+#st-panel .st-login-brand{background:var(--st-tint);color:var(--st-accent-text)}
+#st-panel .st-login-brand p,#st-panel .st-login-logo{color:var(--st-accent-text)}
+#st-panel .st-login-lines{display:none}
+#st-panel .st-context{padding:14px 18px;margin-bottom:18px;display:flex;align-items:end;gap:16px;flex-wrap:wrap;background:var(--st-surface)}
+#st-panel .st-context .st-field{min-width:160px;flex:1}
+#st-panel .st-context strong{display:block;color:var(--st-text)}
+#st-panel .st-trace-card{margin-block:16px;padding:18px}
+#st-panel .st-trace-card summary{cursor:pointer;font-weight:600}
+#st-panel .st-trace-card table{margin-block:12px;direction:ltr;text-align:left}
+#st-panel .st-trace-card td{padding:8px 12px;overflow-wrap:anywhere;max-width:340px}
+#st-panel .st-trace-card th{position:sticky;top:0}
+#st-panel .st-trace-grid{max-height:430px;overflow:auto}
+#st-panel .st-change{border-inline-start:3px solid var(--st-accent);padding-inline-start:12px;margin-top:12px}
+#st-panel .st-trace-value{white-space:pre-wrap}
+#st-panel .st-trace-meta{display:flex;gap:12px;flex-wrap:wrap;padding:12px 0;color:var(--st-sub)}
+#st-panel .st-trace-meta b{color:var(--st-text)}
+#st-panel #xc-results>.st-tablewrap table{direction:ltr;text-align:left}
+#st-panel #xc-results>.st-tablewrap{max-height:520px}
+#st-panel #xc-results>.st-tablewrap th{position:sticky;top:0;z-index:1}
+#st-panel #xc-results>.st-tablewrap td{padding:10px 12px;white-space:nowrap}
+#refund-preview:not(:empty){border-color:var(--st-line);border-inline-start-color:var(--st-accent);background:var(--st-tint)}
+</style>
 </head>
 <body>
+
 <div id="st-panel" dir="rtl" lang="fa" aria-label="پنل فروش حضوری اسنپ‌تریپ">
-  <div class="st-demo"><span><span class="st-static-icon" aria-hidden="true">◈</span> نسخه آزمایشی · داده‌های نمونه</span><span>موجودی، نگه‌داشت و پرداخت شبیه‌سازی می‌شوند</span></div>
+  <div class="st-demo"><span><span class="st-static-icon" aria-hidden="true">◈</span> دموی اصلاح‌شده · ۸ دسامبر · ردیابی سفارش</span><span>موجودی، نگه‌داشت و پرداخت شبیه‌سازی می‌شوند</span></div>
   <div class="st-shell">
     <aside class="st-sidebar">
       <div class="st-brand">اسنپ‌تریپ<span>فروش حضوری اتوبوس</span></div>
@@ -275,6 +283,7 @@ html[data-theme="dark"] body{background:#0f171d}
         <button class="st-nav" data-page="settlements"><span class="st-static-icon" aria-hidden="true">▤</span><span>تسویه‌حساب‌ها</span></button>
         <button class="st-nav" hidden data-page="raw"><span class="st-static-icon" aria-hidden="true">{ }</span><span>داده‌های خام</span></button>
         <button class="st-nav" data-page="access" hidden><span aria-hidden="true">⚙</span><span>نقش‌ها و کاربران</span></button>
+        <button class="st-nav" data-page="trace" hidden><span aria-hidden="true">▤</span><span>ردیابی سفارش</span></button>
         <button class="st-nav" data-page="contract" hidden><span aria-hidden="true">▦</span><span>مدل ثبت و دیتابیس</span></button>
       </nav>
       <div class="st-sidebar-bottom"><div class="st-support"><span class="st-static-icon" aria-hidden="true">◌</span><div>پشتیبانِ فروش شما<small>برای پیگیری، شماره درخواست را آماده کنید.</small></div></div><div class="st-profile"><span class="st-avatar">م ر</span><div>مریم رضایی<small>کارشناس فروش</small></div><i data-lucide="shield-check"></i></div></div>
@@ -1953,7 +1962,7 @@ const BusOperations = (() => {
     const q = state.booking.query;
     return '<section class="st-card st-modebar"><label class="st-field">تعاونی<select id="sale-provider">' +
       providerOptions(q.provider) + '</select></label><div class="st-detailactions" aria-label="مسیر ثبت فروش">' +
-      Object.entries(saleModes).map(([key,label])=>'<button type="button" class="st-btn ' + (q.mode===key?'primary':'') +
+      Object.entries(saleModes).filter(([key])=>key!=='amount').map(([key,label])=>'<button type="button" class="st-btn ' + (q.mode===key?'primary':'') +
         '" aria-pressed="'+(q.mode===key)+'" data-mode="'+key+'">'+label+'</button>').join('')+'</div></section>';
   }
   function resetInventory() {
@@ -1966,7 +1975,7 @@ const BusOperations = (() => {
     const q=state.booking.query;
     root.querySelector('#sale-provider').onchange=e=>{q.provider=e.target.value;resetInventory();};
     root.querySelectorAll('[data-mode]').forEach(btn=>btn.onclick=()=>{
-      if (q.mode!==btn.dataset.mode) { q.mode=btn.dataset.mode;resetInventory(); }
+      if (['api','manual'].includes(btn.dataset.mode) && q.mode!==btn.dataset.mode) { q.mode=btn.dataset.mode;resetInventory(); }
     });
   }
   function manualEditor() {
@@ -2022,10 +2031,11 @@ const BusOperations = (() => {
   const state = {
     orders: readOrders() ?? seed(), page: 'booking', signedIn: BusOperations.readSession(),
     raw: {table:'orders',mode:'',orderId:''}, report: { mode: 'sales', filters: {} }, filter: 'all', search: '', booking: newBooking(),
-    step: 1, draft: null, activeId: '', customerToken: '', ticketToken: '', returnFocus: null, toastTimer: null, dialogOrder: '',
+    saleContext:{source:'walk_in',tag:''}, traceOrder:'', step: 1, draft: null, activeId: '', customerToken: '', ticketToken: '', returnFocus: null, toastTimer: null, dialogOrder: '',
   };
 
   function save() {
+    captureDataChanges();
     try { localStorage.setItem(storageKey, JSON.stringify(state.orders)); }
     catch { toast('سفارش فقط در حافظه این صفحه است؛ ذخیره محلی انجام نشد.');return; }
     syncProjection();
@@ -2115,7 +2125,7 @@ const BusOperations = (() => {
     if (p === 'access' || p === 'contract') return admin();
     if (p === 'reports') return has('sales') || has('finance');
     if (p === 'settlements') return has('finance');
-    if (p === 'raw') return canInspect();
+    if (p === 'raw' || p === 'trace') return canInspect();
     if (['booking','create','delivery'].includes(p)) return has('sell');
     return p === 'orders' || p === 'reservations';
   }
@@ -2206,6 +2216,7 @@ const BusOperations = (() => {
     else if (state.page === 'reservations') renderReservations();
     else if (state.page === 'access') renderAccess();
     else if (state.page === 'contract') renderContract();
+    else if (state.page === 'trace') renderTrace();
     else if (state.page === 'raw') renderRaw();
     else if (state.page === 'reports') renderReports();
     else if (state.page === 'booking') renderBooking();
@@ -2461,9 +2472,10 @@ const BusOperations = (() => {
   function renderBooking() {
     const booking = state.booking;
     const isPassengers = booking.stage === 'passengers';
-    main.innerHTML = heading('فروش بلیت اتوبوس',safe(booking.query.provider) + ' · ' + branch) +
+    main.innerHTML = heading('فروش بلیت اتوبوس',safe(booking.query.provider) + ' · ' + branch) + salesContextHTML() +
       (isPassengers ? bookingSteps(1) + passengerPage() : modeBar() +
         (booking.query.mode==='amount' ? quickPage() : bookingSteps(0) + searchPage()));
+    bindSalesContext();
     if (isPassengers) return bindPassengers();
     bindModes();
     if(booking.query.mode==='amount') bindQuick(); else bindSearch();
@@ -2906,6 +2918,7 @@ const BusOperations = (() => {
       expiresAt: null, channel: 'qr', paidAt: null, issuedAt: null, settled: false,
     };
     order.createdBy = state.signedIn;
+    stampSalesContext(order);
     state.orders.unshift(order);
     save();
     state.booking = newBooking();
@@ -3210,7 +3223,7 @@ const BusOperations = (() => {
 
   function renderForm() {
     const { draft, step } = state;
-    main.innerHTML = button('→ درخواست‌ها', 'form-back', 'ghost st-back') + heading(draft.bookingId ? 'پرداخت سفارش' : 'درخواست پرداخت جدید', safe(draft.provider || partner) + ' / ' + branch) +
+    main.innerHTML = button('→ درخواست‌ها', 'form-back', 'ghost st-back') + heading(draft.bookingId ? 'پرداخت سفارش' : 'درخواست پرداخت جدید', safe(draft.provider || partner) + ' / ' + branch) + salesContextHTML(draft.bookingId?state.orders.find(o=>o.id===draft.bookingId):null) +
       (draft.saleMode==='amount' ? '' : draft.bookingId ? bookingSteps(2) : '<ol class="st-steps">' + ['اطلاعات بلیت', 'روش پرداخت', 'بررسی نهایی'].map((label, index) =>
         '<li class="st-step ' + (step === index + 1 ? 'active' : step > index + 1 ? 'done' : '') + '"' +
         (step === index + 1 ? ' aria-current="step"' : '') + '><i>' + fa(index + 1) + '</i><span>' + label + '</span></li>').join('') +
@@ -3219,6 +3232,8 @@ const BusOperations = (() => {
       '<div class="st-formactions">' + button(step === 1 || (draft.bookingId && step === 2) ? 'بازگشت به سفارش‌ها' : 'مرحله قبل', 'form-prev') +
       '<button class="st-btn primary" type="submit">' + (step === 3 ? 'ایجاد درخواست' : 'ادامه') +
       '</button></div></form><aside class="st-receipt" id="draft-summary"></aside></div>';
+    bindSalesContext();
+    if(draft.bookingId){main.insertAdjacentHTML('beforeend',traceAction(draft));bindTraceAction(state.orders.find(o=>o.id===draft.bookingId));}
     root.querySelector('#form-back').onclick = () => navigate('orders');
     root.querySelector('#form-prev').onclick = () => {
       if (draft.saleMode==='amount' && step===2) navigate('booking');
@@ -3300,6 +3315,7 @@ const BusOperations = (() => {
   }
 
   function createOrder(draft) {
+    if(draft.saleMode==='amount') return toast('مسیر فقط مبلغ خارج از MVP است.');
     if (!has('sell') || state.page !== 'create' || state.draft !== draft) return;
     state.orders = readOrders() ?? state.orders;
     if (draft.bookingId) {
@@ -3333,6 +3349,7 @@ const BusOperations = (() => {
       status: 'pending', createdAt: Date.now(), paidAt: null, settled: false,
     };
     order.createdBy = state.signedIn;
+    stampSalesContext(order);
     state.orders.unshift(order);
     save();
     state.activeId = order.id;
@@ -3429,7 +3446,8 @@ const BusOperations = (() => {
       '<div><h2>' + (order.saleMode==='amount' ? 'پرداخت با مبلغ بلیت' : safe(order.from) + ' ← ' + safe(order.to)) + '</h2><small><bdi>' + safe(order.id) +
       '</bdi> · ' + safe(order.name) + '</small></div>' + badge(status) + '</div>' + content +
       '<div class="st-detailactions">' + button('جزئیات درخواست', 'delivery-detail') + '</div></section>' +
-      paySummary(order) + '</div>';
+      paySummary(order) + '</div>' + traceAction(order);
+    bindTraceAction(order);
 
     root.querySelector('#delivery-back').onclick = () => navigate('orders');
     root.querySelector('#delivery-detail').onclick = () => detail(order);
@@ -3908,7 +3926,7 @@ const BusOperations = (() => {
     const deliveryAllowed = has('sell') && status === 'paid' && Boolean(order.ref);
     showModal('جزئیات درخواست', '<bdi>' + safe(order.id) + '</bdi>', '<div class="st-delivery-head"><h3>' +
       (order.saleMode==='amount' ? 'پرداخت با مبلغ بلیت' : safe(order.from) + ' ← ' + safe(order.to)) + '</h3>' + badge(status) + '</div>' +
-      row('صدور', ticketBadge(order)) + row('مسیر ثبت فروش',safe(modeTitle(order))) + row('تعاونی',safe(order.provider || partner)) + refundHistory(order) + '<div class="st-detailactions">' + (canInspect() ? button('داده‌های خام این سفارش','open-raw') : '') + refundActions(order) + (has('finance') && status!=='draft'?button('ثبت رسید درگاه','source-receipt'):'') + '</div>' +
+      row('صدور', ticketBadge(order)) + row('مسیر ثبت فروش',safe(modeTitle(order))) + row('تعاونی',safe(order.provider || partner)) + refundHistory(order) + '<div class="st-detailactions">' + (canInspect() ? button('داده‌های خام این سفارش','open-raw')+button('ردیابی مرحله به مرحله','open-trace') : '') + refundActions(order) + (has('finance') && status!=='draft'?button('ثبت رسید درگاه','source-receipt'):'') + '</div>' +
       (order.ref ? row('شماره بلیت', '<bdi>' + safe(order.ref) + '</bdi>') : '') +
       ((order.transactionUid || order.status === 'paid') ? row('شناسه تراکنش نمونه', '<bdi>' + safe(order.transactionUid || 'DEMO-' + order.id) + '</bdi>') +
         row('کانال فروش', 'Bus In-Store') : '') +
@@ -3934,6 +3952,7 @@ const BusOperations = (() => {
     if (canInspect()) root.querySelector('#open-raw').onclick = () => {
       closeModal(); state.raw = {table:'orders',mode:'',orderId:order.id}; navigate('raw');
     };
+    const traceButton=overlay.querySelector('#open-trace');if(traceButton)traceButton.onclick=()=>{closeModal();state.traceOrder=order.id;navigate('trace');};
     const receiptButton=overlay.querySelector('#source-receipt');if(receiptButton)receiptButton.onclick=()=>gatewayReceipt(order);
     bindRefund(order);
     if (has('sell') && status === 'pending') root.querySelector('#resume-payment').onclick = () => {
@@ -4077,12 +4096,96 @@ const BusOperations = (() => {
   const excelSchema = {"bus_ticket": {"headers": ["Ticket ID", "Book ID", "Profile ID", "Booking Date", "Issue Date", "Number Of Seats", "Ticket Number", "Status", "Departure Date", "Tracking Code", "Is International", "Payment Created At", "Gateway", "Cancellation Status", "Refund ID", "refund_amount", "Refund Ref Number", "Refund Res Number", "Is Online Refund", "Payaneh Verification ID", "penalty_amount", "Refund Status", "Payments Status", "Refund Gateway", "ticket_final_price", "provider_final_price", "Route", "Cancellation Created At", "discount_amount (IRR)", "Discount Code", "Campaign Tag", "Campaign Prefix", "Channel", "Provider Code", "Origin City", "Destination City", "Origin Terminal", "Destination Terminal"], "types": ["INTEGER", "INTEGER", "TEXT", "DATETIME", "DATETIME", "INTEGER", "TEXT", "TEXT", "DATETIME", "TEXT", "BOOLEAN", "DATETIME", "TEXT", "TEXT", "INTEGER", "INTEGER", "TEXT", "TEXT", "BOOLEAN", "TEXT", "INTEGER", "TEXT", "TEXT", "TEXT", "INTEGER", "INTEGER", "TEXT", "DATETIME", "INTEGER", "TEXT", "TEXT", "TEXT", "TEXT", "TEXT", "TEXT", "TEXT", "TEXT", "TEXT"], "sheet": "Query result", "file": "query_result_2026-11-18T19_58_05.568344685+03_30.xlsx", "count": 5203, "root": 2}, "gateway_payment": {"headers": ["Gateway ID", "Payment Amount", "Masked Card Number", "State", "Gateway", "Transaction UID", "Checkout Transaction", "User ID", "Description", "Registered Date", "Hotel Contract", "Reservation Type", "An Number", "Companies Name", "Wallet Title", "Product"], "types": ["INTEGER", "INTEGER", "TEXT", "TEXT", "TEXT", "TEXT", "TEXT", "TEXT", "TEXT", "DATETIME", "TEXT", "TEXT", "TEXT", "TEXT", "TEXT", "TEXT"], "sheet": "Query result", "file": "query_result_2026-11-18T19_57_30.856404815+03_30.xlsx", "count": 19137, "root": 444}, "merchant_request": {"headers": ["شناسه تراکنش", "کد رهگیری", "تاریخ ثبت", "زمان ثبت", "مبلغ (ریال)", "وضعیت", "روش خرید", "شعبه", "روش پرداخت", "تاریخ آخرین ویرایش", "زمان آخرین ویرایش", "ویرایش شده", "غیرقابل بروزرسانی"], "types": ["TEXT", "TEXT", "TEXT", "TEXT", "TEXT", "TEXT", "TEXT", "TEXT", "TEXT", "TEXT", "TEXT", "TEXT", "TEXT"], "sheet": "Sheet1", "file": "merchant-request-2026-11-18T19_45_06.687234773.xlsx", "count": 1391, "root": 1737}};
   const referenceDigest = '8def3924b895bdb8dbe5ebba8042581909d79d7a203217593ee3f6882dab7760';
   const excelNames={bus_ticket:'بلیت و استرداد',gateway_payment:'درگاه پرداخت',merchant_request:'درخواست پذیرنده'};
-  const contractUI={table:'bus_ticket',source:'demo',page:0,renderToken:0,query:'',rows:null,error:''};
+  const metabaseFileName='query_result_2026-12-08T14_52_34.544922631+03_30.csv';
+  const metabaseOpsFields=['Sales Branch','Branch ID','Agent ID','Agent Name','Sale Mode','Offline Location','Source Order ID'];
+  const contractUI={table:'bus_ticket',source:'demo',page:0,renderToken:0,query:'',rows:null,metabaseRows:null,metabaseLoading:false,metabaseLoadAttempted:false,error:''};
   const orderedRecord=(table,fields)=>Object.fromEntries(excelSchema[table].headers.map(h=>[h,fields[h]??null]));
   const utcStamp=ms=>ms?new Date(ms).toISOString().replace('T',' ').replace('Z',''):null;
   const iranDay=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tehran',year:'numeric',month:'2-digit',day:'2-digit'});
   const merchantDate=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{timeZone:'Asia/Tehran',year:'numeric',month:'2-digit',day:'2-digit'});
   const merchantTime=new Intl.DateTimeFormat('fa-IR',{timeZone:'Asia/Tehran',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+
+
+  function stampSalesContext(order) {
+    order.branch=branch; order.branchId='DEMO-THR-01';
+    order.agentId=state.signedIn; order.agentName=userFor(state.signedIn)?.name || state.signedIn;
+    order.saleChannel='Bus In-Store'; order.offlineLocation='تهران · باجه تعاونی (نمونه)';
+    order.acquisitionSource=state.saleContext.source; order.campaignTag=state.saleContext.tag.trim();
+    if(!order.saleMode) order.saleMode='legacy';
+  }
+  function salesContextHTML(order) {
+    const source=order?.acquisitionSource || state.saleContext.source;
+    return '<section class="st-card st-context"><div><small>شعبه نمونه</small><strong>'+safe(order?.branch || branch)+'</strong><bdi>DEMO-THR-01</bdi></div>'+
+      '<div><small>ایجنت ثبت‌کننده</small><strong>'+safe(order?.agentName || userFor(state.signedIn)?.name)+'</strong></div>'+
+      '<div><small>Channel</small><strong><bdi>Bus In-Store</bdi></strong></div>'+
+      '<label class="st-field">منبع جذب<select id="sale-source" '+(order?'disabled':'')+'>'+selectOptions([{value:'walk_in',label:'مراجعه حضوری'},{value:'CRM',label:'CRM'},{value:'B2B',label:'B2B'}],source)+'</select></label>'+
+      '<label class="st-field">تگ کمپین (اختیاری)<input id="sale-tag" maxlength="80" value="'+safe(order?.campaignTag ?? state.saleContext.tag)+'" '+(order?'readonly':'')+'></label></section>';
+  }
+  function bindSalesContext() {
+    const source=main.querySelector('#sale-source'),tag=main.querySelector('#sale-tag');
+    if(source && !source.disabled)source.onchange=e=>state.saleContext.source=e.target.value;
+    if(tag && !tag.readOnly)tag.oninput=e=>state.saleContext.tag=e.target.value;
+  }
+  function operationFields(o) {
+    return {'Sales Branch':o.branch || null,'Branch ID':o.branchId || null,
+      'Agent ID':o.agentId || o.createdBy || null,'Agent Name':o.agentName || users().find(u=>u.id===o.createdBy)?.name || null,
+      'Sale Mode':modeOf(o),'Offline Location':o.offlineLocation || null,'Source Order ID':o.id,
+      'Acquisition Source':o.acquisitionSource || null};
+  }
+  function dataSnapshot(o) {
+    return {...contractRows(o),operations:{...operationFields(o),Channel:o.saleChannel || null,
+      'Campaign Tag':o.campaignTag || null,'Order Status':orderStatus(o),'Payment Presentation':o.channel,
+      'Payment At':utcStamp(o.paidAt),'Issued At':utcStamp(o.issuedAt),'Settled':Boolean(o.settled),
+      'Refund Cases':BusRefunds.cases(o).map(c=>c.id+':'+c.stage).join(' | ') || null}};
+  }
+  function captureDataChanges() {
+    let persisted=[];try{persisted=JSON.parse(localStorage.getItem(storageKey)||'[]');}catch{}
+    const prior=new Map((Array.isArray(persisted)?persisted:[]).map(o=>[o.id,o]));
+    for(const o of state.orders){
+      const before=prior.get(o.id),rows=dataSnapshot(o),events=o.dataTrace || [];
+      const previous=before ? dataSnapshot(before) : null;
+      const baseline=before && !events.length;
+      if(!baseline && previous && JSON.stringify(rows)===JSON.stringify(previous))continue;
+      const changes=[];
+      for(const table of new Set([...Object.keys(previous||{}),...Object.keys(rows)])){
+        for(const field of new Set([...Object.keys(previous?.[table]||{}),...Object.keys(rows[table]||{})])){
+          const from=previous?.[table]?.[field] ?? null,to=rows[table]?.[field] ?? null;
+          if(baseline || !previous || JSON.stringify(from)!==JSON.stringify(to))changes.push({table,field,from:baseline?null:from,to});
+        }
+      }
+      const label=baseline?'شروع ردیابی · وضعیت موجود':!before?'ثبت سفارش':
+        !before.paidAt&&o.paidAt?'تأیید پرداخت':!before.issuedAt&&o.issuedAt?'ثبت صدور':
+        JSON.stringify(before.refunds)!==JSON.stringify(o.refunds)?'به‌روزرسانی کنسلی / بازپرداخت':
+        before.settled!==o.settled?'به‌روزرسانی تسویه':before.status!==o.status?'تغییر وضعیت سفارش':'به‌روزرسانی داده';
+      o.dataTrace=[...events,{at:Date.now(),label,baseline:Boolean(baseline),actor:state.customerToken?'مسافر':state.signedIn || 'دمو',changes}];
+    }
+  }
+  function traceValue(value){return value==null?'<small>NULL</small>':'<bdi class="st-trace-value">'+safe(typeof value==='object'?JSON.stringify(value):String(value))+'</bdi>';}
+  function renderTrace(){
+    if(!canInspect())return navigate('orders');
+    const orders=visibleOrders();
+    const order=orders.find(o=>o.id===state.traceOrder) || orders[0];
+    state.traceOrder=order?.id || '';
+    main.innerHTML=heading('ردیابی سفارش، مرحله به مرحله','اثر اقدامات دمو روی بلیت، پرداخت، پذیرنده و اطلاعات فروش')+
+      '<section class="st-card st-context"><label class="st-field">سفارش<select id="trace-order">'+selectOptions(orders.map(o=>({value:o.id,label:o.id+' · '+o.name})),state.traceOrder)+'</select></label>'+ (order?button('باز کردن سفارش','trace-detail','primary'):'')+'</section>';
+    main.querySelector('#trace-order').onchange=e=>{state.traceOrder=e.target.value;renderTrace();};
+    if(!order){main.innerHTML+='<p class="st-empty">ابتدا یک سفارش ثبت کنید.</p>';return;}
+    main.querySelector('#trace-detail').onclick=()=>detail(order);
+    main.innerHTML+='<div class="st-trace-meta">'+Object.entries(operationFields(order)).map(([k,v])=>'<span>'+safe(k)+': <b>'+safe(v ?? 'ثبت نشده')+'</b></span>').join('')+'</div>';
+    // Bind after appending, because innerHTML replaces child nodes.
+    main.querySelector('#trace-order').onchange=e=>{state.traceOrder=e.target.value;renderTrace();};
+    main.querySelector('#trace-detail').onclick=()=>detail(order);
+    const rows=dataSnapshot(order);
+    main.innerHTML+='<section class="st-card st-trace-card"><h2>وضعیت فعلی رکوردها</h2><p>اطلاعات شعبه و ایجنت در operations ثبت می‌شوند. Payment Amount نمونه و مبلغ پذیرنده به ریال‌اند؛ ticket_final_price و provider_final_price فقط از سند منبع خوانده می‌شوند.</p>'+
+      Object.entries(rows).map(([table,r])=>'<details><summary><bdi>'+safe(table)+'</bdi></summary><div class="st-trace-grid"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody>'+Object.entries(r).map(([k,v])=>'<tr><td>'+safe(k)+'</td><td>'+traceValue(v)+'</td></tr>').join('')+'</tbody></table></div></details>').join('')+'</section>'+
+      '<section class="st-card st-trace-card"><h2>تاریخچه اثر اقدامات</h2><p>ثبت تغییرات از این نسخه آغاز شده است؛ برای سفارش قدیمی، تاریخچه قبلی بازسازی نمی‌شود. NULL یعنی مقدار ثبت نشده یا هنوز ایجاد نشده است.</p>'+
+      (order.dataTrace||[]).slice().reverse().map((e,i)=>'<details class="st-change"'+(i===0?' open':'')+'><summary>'+safe(e.label)+' · '+safe(BusOperations.dateTime.format(e.at))+' · '+safe(e.actor)+'</summary>'+ (e.baseline?'<p>نمای وضعیت هنگام شروع ردیابی؛ این سطرها تغییر تاریخی محسوب نمی‌شوند.</p>':'')+'<div class="st-trace-grid"><table><thead><tr><th>Table</th><th>Field</th><th>Before</th><th>After</th></tr></thead><tbody>'+e.changes.map(c=>'<tr><td>'+safe(c.table)+'</td><td>'+safe(c.field)+'</td><td>'+traceValue(c.from)+'</td><td>'+traceValue(c.to)+'</td></tr>').join('')+'</tbody></table></div></details>').join('')+'</section>';
+    main.querySelector('#trace-order').onchange=e=>{state.traceOrder=e.target.value;renderTrace();};
+    main.querySelector('#trace-detail').onclick=()=>detail(order);
+    const cards=main.querySelectorAll('.st-trace-card');main.insertBefore(cards[1],cards[0]);
+  }
+  function traceAction(order){return canInspect()?'<div class="st-detailactions">'+button('مشاهده اثر این مرحله در دیتابیس','view-step-data')+'</div>':'';}
+  function bindTraceAction(order){const b=main.querySelector('#view-step-data');if(b)b.onclick=()=>{state.traceOrder=order.id;navigate('trace');};}
 
   function contractRows(o) {
     const out={};
@@ -4104,6 +4207,8 @@ const BusOperations = (() => {
         'Issue Date':utcStamp(o.issuedAt),'Number Of Seats':o.passengers.length||null,'Ticket Number':o.ref||null,
         'Status':ticketState || 'PENDING','Departure Date':utcStamp(o.departureAt),
         'Payment Created At':utcStamp(paymentAt),'Payments Status':o.paidAt?'payment-succeed':null,
+        'Channel':o.saleChannel || null,'Campaign Tag':o.campaignTag || null,
+        'Tracking Code':o.id,'Gateway':requested?'SnappPay (DEMO)':null,
         'Route':o.from && o.to?o.from+' - '+o.to:null,'Origin City':o.from||null,'Destination City':o.to||null,
         'Origin Terminal':o.origin||null,'Destination Terminal':o.destination||null,
         'Cancellation Created At':utcStamp(c?.createdAt),
@@ -4113,6 +4218,7 @@ const BusOperations = (() => {
     }
     if(requested) {
       out.gateway_payment=orderedRecord('gateway_payment',{
+        'Payment Amount':o.pricing.total*10,'Gateway':'SnappPay (DEMO)',
         'Transaction UID':o.transactionUid||null,'Registered Date':paymentAt?iranDay.format(paymentAt)+' 00:00:00.000':null,
         'State':o.paidAt?'confirmed':o.status==='cancelled'?'cancelled':'created',
         'Product':'bus','An Number':isTicket && book!=null?String(book):null,...o.gatewaySource
@@ -4121,7 +4227,7 @@ const BusOperations = (() => {
       out.merchant_request=orderedRecord('merchant_request',{
         'شناسه تراکنش':o.merchantTransactionUid||null,'تاریخ ثبت':paymentAt?merchantDate.format(paymentAt):null,
         'زمان ثبت':paymentAt?merchantTime.format(paymentAt):null,
-        'مبلغ (ریال)':(o.pricing.total*10).toFixed(3),'شعبه':o.branch||null,
+        'مبلغ (ریال)':(o.pricing.total*10).toFixed(3),'شعبه':o.branch||null,'کد رهگیری':o.id,'روش خرید':'حضوری',
         'روش پرداخت':'قسطی','وضعیت':o.paidAt?'موفق':o.status==='cancelled'?'لغو شده':null,
         'تاریخ آخرین ویرایش':updated?merchantDate.format(updated):null,
         'زمان آخرین ویرایش':updated?merchantTime.format(updated):null
@@ -4226,6 +4332,31 @@ const BusOperations = (() => {
         meta.types[i]==='BOOLEAN' && values[i]!=null?Boolean(values[i]):values[i]])))];
     }));
   }
+  function parseCSVCells(text) {
+    const rows=[];let row=[],cell='',quoted=false;
+    for(let i=0;i<text.length;i++){
+      const ch=text[i];
+      if(quoted){if(ch==='"'&&text[i+1]==='"'){cell+='"';i++;}else if(ch==='"')quoted=false;else cell+=ch;continue;}
+      if(ch==='"'&&cell===''){quoted=true;continue;}
+      if(ch===','){row.push(cell);cell='';continue;}
+      if(ch==='\n'||ch==='\r'){if(ch==='\r'&&text[i+1]==='\n')i++;row.push(cell);cell='';if(row.some(v=>v!==''))rows.push(row);row=[];continue;}
+      cell+=ch;
+    }
+    if(cell!==''||row.length){row.push(cell);rows.push(row);}
+    return rows;
+  }
+  function readMetabaseCSV(text) {
+    const meta=excelSchema.bus_ticket, parsed=parseCSVCells(text), headers=(parsed.shift()||[]).map(x=>x.replace(/^\uFEFF/,''));
+    if(headers.length!==meta.headers.length||headers.some((h,i)=>h!==meta.headers[i]))throw Error('ستون‌های فایل با ترتیب خروجی متابیس تطبیق ندارند.');
+    const normalized=[];
+    for(let ri=0;ri<parsed.length;ri++){
+      const cells=parsed[ri];
+      if(cells.length!==headers.length)throw Error('تعداد ستون‌های ردیف '+(ri+2)+' با سرستون فایل یکسان نیست؛ خروجی CSV استاندارد را انتخاب کنید.');
+      const record={};headers.forEach((h,i)=>record[h]=cells[i]===''?null:cells[i]);
+      normalized.push(record);
+    }
+    return normalized;
+  }
   const flowAudit=[
     ['انتخاب API یا ثبت دستی','ثبت سفارش و نگه‌داشت صندلی','bus_ticket','Booking Date، Number Of Seats و مسیر ثبت می‌شوند. خود صندلی و روش فروش در این خروجی ستون ندارند.'],
     ['فقط مبلغ بلیت','ساخت درخواست پرداخت','gateway_payment + merchant_request','تا زمان ثبت شماره بلیت، ردیف بلیت ساخته نمی‌شود. مبلغ درخواست پذیرنده به ریال است.'],
@@ -4236,29 +4367,28 @@ const BusOperations = (() => {
   ];
   async function renderContract() {
     if(!admin())return navigate('orders');
-    const ui=contractUI, key=ui.table, meta=excelSchema[key], reference=ui.source==='reference';
+    const ui=contractUI, key=ui.table, meta=excelSchema[key], reference=ui.source==='reference', metabase=ui.source==='metabase';
+    const demo=ui.source==='demo';
+    const displayHeaders=demo&&key==='bus_ticket'?[...meta.headers,...metabaseOpsFields,'Acquisition Source']:meta.headers;
     const ticket=++ui.renderToken;
+    const auditMarkup=metabase?'<details class="st-card st-formcard"><summary>نگاشت فیلدها و داده‌های موردنیاز شعبه</summary><p>منبع کوئری: golden_bus.fact_bus_booking به‌همراه dim_bus_booking، dim_bus_channel، dim_bus_terminal، dim_bus_route و ابعاد shared پروفایل/مصرف. Channel در خروجی متابیس حاضر است و از dim_bus_channel خوانده می‌شود.</p><p>برای گزارش عملکرد شعبه و ایجنت، کوئری فعلی ستون‌های شعبه، شناسه و نام ایجنت، روش فروش و محل آفلاین را انتخاب نمی‌کند. این فیلدها در CSV وجود ندارند؛ در ثبت‌های همین دمو از اطلاعات سفارش خوانده می‌شوند. برای دادهٔ مرجع باید منبع و Join واقعی مشخص شود. کلید پیوند سفارش/ایجنت و نسبت سفارش به شعبه باید از منبع عملیاتی پایلوت تعیین شود؛ از Book ID یا Profile ID به‌تنهایی این نسبت را حدس نمی‌زنیم.</p><p>خالی بودن Refund و جریمه برای سفارش بدون پروندهٔ استرداد طبیعی است؛ NULL بودن Channel در این فایل انتظار نمی‌رود. پوشش واقعی Channel پس از خواندن فایل محاسبه می‌شود.</p></details>':'<details class="st-card st-formcard"><summary>بررسی مسیر ثبت و روابط بین خروجی‌ها</summary><div class="st-tablewrap"><table><thead><tr><th>مسیر</th><th>زمان ثبت</th><th>خروجی</th><th>قاعده</th></tr></thead><tbody>'+flowAudit.map(r=>'<tr>'+r.map(v=>'<td>'+safe(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><p>از ۱۹٬۱۳۷ پرداخت، ۶٬۸۷۳ ردیف مربوط به اتوبوس‌اند. در ۵٬۲۰۰ ردیف اتوبوس، An Number برابر Book ID است و User ID و Gateway نیز منطبق‌اند. در ۱٬۶۷۳ ردیف دیگر اتصال عددی مستقیم برقرار نیست. توضیح متنی، مبلغ و شناسه مسافر به‌تنهایی کلید اتصال نیست.</p><p>در این نمونه کلید مشترک مستقیم بین شناسه تراکنش یا کد رهگیری پذیرنده و شناسه‌های پرداخت پیدا نشد. تکرار شناسه‌های درگاه و خانه‌های خالی حفظ شده است. تاریخ‌های مرجع همان زمان اکسل‌اند؛ ساعت‌های ثبت جدید بلیت به UTC و تاریخ و ساعت پذیرنده به وقت تهران نمایش داده می‌شوند.</p><p>شناسه‌های عددی منفی در ثبت آزمایشی فقط برای سفارش همین دمو هستند. تاریخچه عملیاتی، نقش‌ها و مبلغ‌های محاسباتی، ستون اضافی در سه جدول ایجاد نمی‌کنند.</p></details>';
     main.innerHTML=heading('مدل ثبت و دیتابیس','ستون‌ها به ترتیب خروجی‌های اصلی • مقادیر ناموجود با NULL مشخص شده‌اند.')+
       '<section class="st-card st-formcard"><div class="st-fields"><label class="st-field">داده<select id="xc-source">'+
-      selectOptions([{value:'demo',label:'ثبت‌های همین دمو'},{value:'reference',label:'دیتابیس مرجع اکسل‌ها'}],ui.source)+'</select></label>'+
-      '<label class="st-field">جدول<select id="xc-table">'+selectOptions(Object.entries(excelNames).map(([value,label])=>({value,label})),key)+'</select></label></div>'+
-      (reference?'<label class="st-field">باز کردن فایل InStore-Bus-Excel.sqlite<input type="file" id="xc-file" accept=".sqlite,.db"></label>':'')+
-      '<p><bdi>'+safe(meta.file)+'</bdi> · '+fa(meta.headers.length)+' ستون · '+fa(meta.count)+' ردیف در اکسل مرجع</p>'+
-      '<details><summary>ستون‌ها و نوع ذخیره در نسخه SQLite</summary><p dir="ltr">'+meta.headers.map((h,i)=>'<bdi>'+safe(h)+' ('+meta.types[i]+')</bdi>').join(' · ')+'</p></details>'+
-      '<div id="xc-grid" aria-live="polite"></div></section>'+
-      '<details class="st-card st-formcard"><summary>بررسی مسیر ثبت و روابط بین خروجی‌ها</summary><div class="st-tablewrap"><table><thead><tr><th>مسیر</th><th>زمان ثبت</th><th>خروجی</th><th>قاعده</th></tr></thead><tbody>'+
-      flowAudit.map(r=>'<tr>'+r.map(v=>'<td>'+safe(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'+
-      '<p>از ۱۹٬۱۳۷ پرداخت، ۶٬۸۷۳ ردیف مربوط به اتوبوس‌اند. در ۵٬۲۰۰ ردیف اتوبوس، An Number برابر Book ID است و User ID و Gateway نیز منطبق‌اند. در ۱٬۶۷۳ ردیف دیگر اتصال عددی مستقیم برقرار نیست. توضیح متنی، مبلغ و شناسه مسافر به‌تنهایی کلید اتصال نیستند.</p>'+
-      '<p>در این نمونه کلید مشترک مستقیم بین شناسه تراکنش یا کد رهگیری پذیرنده و شناسه‌های پرداخت پیدا نشد. تکرار شناسه‌های درگاه و خانه‌های خالی حفظ شده است. تاریخ‌های مرجع همان زمان اکسل‌اند؛ ساعت‌های ثبت جدید بلیت به UTC و تاریخ و ساعت پذیرنده به وقت تهران نمایش داده می‌شوند.</p>'+
-      '<p>شناسه‌های عددی منفی در ثبت آزمایشی فقط برای سفارش همین دمو هستند. تاریخچه عملیاتی، نقش‌ها و مبلغ‌های محاسباتی، ستون اضافی در سه جدول ایجاد نمی‌کنند.</p></details>';
+      selectOptions([{value:'demo',label:'ثبت‌های همین دمو'},{value:'metabase',label:'خروجی متابیس اتوبوس'},{value:'reference',label:'دیتابیس مرجع اکسل‌ها'}],ui.source)+'</select></label>'+
+      '<label class="st-field">جدول<select id="xc-table">'+selectOptions((metabase?[['bus_ticket','بلیت اتوبوس']]:Object.entries(excelNames)).map(([value,label])=>({value,label})),key)+'</select></label></div>'+
+      ((reference||metabase)?'<label class="st-field">باز کردن فایل '+(metabase?'CSV خروجی متابیس':'InStore-Bus-Excel.sqlite')+'<input type="file" id="xc-file" accept="'+(metabase?'.csv,text/csv':'.sqlite,.db')+'"></label>':'')+
+      '<p><bdi>'+(metabase?metabaseFileName:safe(meta.file))+'</bdi> · '+fa(displayHeaders.length)+' ستون'+(demo&&key==='bus_ticket'?' شامل اطلاعات عملیاتی سفارش':'')+' · '+(metabase?(ui.metabaseRows?fa(ui.metabaseRows.length)+' ردیف خوانده‌شده':'در انتظار داده'):demo?'ثبت‌های جاری دمو':fa(meta.count)+' ردیف مرجع')+'</p>'+
+      '<details><summary>فیلدها و نوع دادهٔ مورد انتظار</summary><p dir="ltr">'+meta.headers.map((h,i)=>'<bdi>'+safe(h)+' ('+meta.types[i]+')</bdi>').join(' · ')+'</p></details>'+
+      '<div id="xc-grid" aria-live="polite"></div></section>'+auditMarkup;
     const current=()=>ui.renderToken===ticket && state.page==='contract' && admin();
-    main.querySelector('#xc-source').onchange=e=>{ui.source=e.target.value;ui.page=0;ui.query='';renderContract();};
+    main.querySelector('#xc-source').onchange=e=>{ui.source=e.target.value;if(e.target.value==='metabase')ui.table='bus_ticket';ui.page=0;ui.query='';renderContract();};
     main.querySelector('#xc-table').onchange=e=>{ui.table=e.target.value;ui.page=0;ui.query='';renderContract();};
     const grid=main.querySelector('#xc-grid');
     const file=main.querySelector('#xc-file');
     if(file)file.onchange=async()=>{
       const f=file.files[0];if(!f)return;
       try {
+        if(metabase){const rows=readMetabaseCSV(await f.text());if(!current())return;ui.metabaseRows=rows;ui.metabaseLoading=false;ui.metabaseLoadAttempted=true;ui.page=0;ui.query='';renderContract();return;}
         if(f.size!==7389184)throw Error('فایل انتخابی با مرجع این نسخه تطابق ندارد.');
         const buf=await f.arrayBuffer(), sha=await crypto.subtle.digest('SHA-256',buf);
         if(Array.from(new Uint8Array(sha),b=>b.toString(16).padStart(2,'0')).join('')!==referenceDigest)throw Error('این فایل با نسخه کنترل‌شده اکسل‌ها تطابق ندارد.');
@@ -4266,25 +4396,31 @@ const BusOperations = (() => {
         ui.rows=readSnapshot(buf);ui.page=0;ui.query='';renderContract();
       }catch(e){if(current())grid.textContent=e.message;}
     };
+    if(metabase && !ui.metabaseRows){
+      grid.textContent='برای نمایش خروجی متابیس، CSV را از کادر بالا انتخاب کنید. فایل فقط در حافظهٔ همین نشست مرورگر خوانده می‌شود و به GitHub یا هیچ سروری ارسال نمی‌شود.';
+      return;
+    }
     if(reference && !ui.rows){grid.textContent='برای مشاهده ردیف‌های واقعی، فایل دیتابیس همراه دمو را انتخاب کنید. فایل فقط در این نشست باز می‌شود.';return;}
     let records;
-    try { records=reference?ui.rows[key]:await projectedRows(key); }
+    try { records=metabase?ui.metabaseRows:reference?ui.rows[key]:await projectedRows(key); }
     catch(e){if(current())grid.textContent=e.message;return;}
     if(!current())return;
+    if(ui.source==='demo' && key==='bus_ticket')records=state.orders.map(o=>{const r=contractRows(o).bus_ticket;return r?{...r,...operationFields(o)}:null;}).filter(Boolean);
     grid.innerHTML='<label class="st-field">جست‌وجو در همین جدول<input id="xc-query" value="'+safe(ui.query)+'"></label><div id="xc-results"></div>';
     const target=grid.querySelector('#xc-results');
     function draw(){
       const q=ui.query.toLowerCase().trim(),filtered=q?records.filter(r=>Object.values(r).some(v=>v!=null&&String(v).toLowerCase().includes(q))):records;
       ui.page=Math.max(0,Math.min(ui.page,Math.ceil(filtered.length/40)-1));
       const start=ui.page*40,rows=filtered.slice(start,start+40);
+      const coverage=metabase?'<div class="st-tablewrap"><table><thead><tr><th>فیلد</th><th>موجود</th><th>NULL</th></tr></thead><tbody>'+['Channel','Provider Code','Issue Date','Ticket Number','Refund ID','Refund Ref Number','Refund Res Number','penalty_amount','Discount Code','Origin Terminal','Destination Terminal','Payaneh Verification ID','Status'].map(h=>{const filled=records.reduce((n,r)=>n+(r[h]!=null&&r[h]!==''?1:0),0);return '<tr><td><bdi>'+safe(h)+'</bdi></td><td>'+fa(filled)+'</td><td>'+fa(records.length-filled)+'</td></tr>';}).join('')+'</tbody></table></div><p class="st-inline-help">Channel و Provider Code در خروجی متابیس موجودند. فیلدهای شعبه و ایجنت در CSV وجود ندارند؛ این اطلاعات برای ثبت‌های خود دمو نمایش داده می‌شوند. NULL در Issue Date و Ticket Number با FAILED/PENDING هم‌راستاست؛ NULL در Discount و بعضی Terminalها نیز ممکن است طبیعی باشد. مرجع بازپرداخت ناموجود باید با منبع Refund بررسی شود و با مقدار حدسی پر نمی‌شود.</p>':'';
       target.innerHTML='<div class="st-toolbar"><strong>'+fa(filtered.length)+' ردیف</strong>'+
         (rows.length?'<span>'+fa(start+1)+' تا '+fa(start+rows.length)+'</span>':'')+
         (has('export')?button('دریافت CSV انتخاب فعلی','xc-export'):'')+'</div>'+
-        '<div class="st-tablewrap"><table><thead><tr>'+meta.headers.map(h=>'<th scope="col"><bdi>'+safe(h)+'</bdi></th>').join('')+'</tr></thead><tbody>'+
-        rows.map(r=>'<tr>'+meta.headers.map(h=>'<td><bdi>'+(r[h]===null?'<small>NULL</small>':r[h]===''?'""':safe(r[h]))+'</bdi></td>').join('')+'</tr>').join('')+'</tbody></table></div>'+
-        '<div class="st-detailactions">'+button('قبلی','xc-prev')+button('بعدی','xc-next')+'</div>';
+        '<div class="st-tablewrap"><table><thead><tr>'+displayHeaders.map(h=>'<th scope="col"><bdi>'+safe(h)+'</bdi></th>').join('')+'</tr></thead><tbody>'+
+        rows.map(r=>'<tr>'+displayHeaders.map(h=>'<td><bdi>'+(r[h]==null?'<small>NULL</small>':r[h]===''?'""':safe(r[h]))+'</bdi></td>').join('')+'</tr>').join('')+'</tbody></table></div>'+
+        '<div class="st-detailactions">'+button('قبلی','xc-prev')+button('بعدی','xc-next')+'</div>'+(coverage?'<details><summary>پوشش فیلدها و مقادیر خالی</summary>'+coverage+'</details>':'');
       for(const [sel,dir] of [['#xc-prev',-1],['#xc-next',1]]){const btn=target.querySelector(sel);btn.disabled=dir<0?start===0:start+40>=filtered.length;btn.onclick=()=>{ui.page+=dir;draw();};}
-      if(has('export'))target.querySelector('#xc-export').onclick=()=>downloadText(BusOperations.csv([meta.headers,...filtered.map(r=>meta.headers.map(h=>r[h]))]),key+'.csv','text/csv;charset=utf-8');
+      if(has('export'))target.querySelector('#xc-export').onclick=()=>downloadText(BusOperations.csv([displayHeaders,...filtered.map(r=>displayHeaders.map(h=>r[h]))]),key+'.csv','text/csv;charset=utf-8');
     }
     grid.querySelector('#xc-query').oninput=e=>{ui.query=e.target.value;ui.page=0;draw();};draw();
   }
@@ -4442,7 +4578,7 @@ const BusOperations = (() => {
 
   root.querySelector('#session-logout').onclick = () => {
     closeModal();
-    state.signedIn = false; contractUI.rows=null;contractUI.query='';contractUI.page=0;contractUI.renderToken++;
+    state.signedIn = false; contractUI.rows=null;contractUI.metabaseRows=null;contractUI.query='';contractUI.page=0;contractUI.renderToken++;
     BusOperations.writeSession(false);
     state.booking = newBooking();
     state.draft = null;
@@ -4501,7 +4637,7 @@ const BusOperations = (() => {
       renderSeatMap();
     } else if (state.page !== 'create' || state.customerToken || state.ticketToken) render();
   }, 1000);
-  if (!readOrders()) save(); else syncProjection();
+  if (!readOrders()) save(); else { captureDataChanges(); save(); }
   readCustomerTokens();
   render();
 })();

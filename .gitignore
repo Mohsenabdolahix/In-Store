@@ -2,3 +2,11 @@ node_modules/
 dist/
 .vite/
 *.log
+
+# Private reference exports stay outside the public repository.
+project_sources/
+private-data/
+*.csv
+*.sqlite
+*.db
+In-Store-Bus-Preview-*.html
